@@ -1,0 +1,45 @@
+{
+  "name": "whatsapp-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal WhatsApp companion (Baileys gateway + Magic-PWA)",
+  "author": "involvex",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "doctor": "magic-pwa doctor",
+    "build": "magic-pwa build",
+    "gateway": "bun run --cwd apps/gateway start",
+    "gateway:lan": "bun run --cwd apps/gateway start -- --lan",
+    "dev": "bun run scripts/dev-desktop.ts",
+    "build:electron": "magic-pwa build electron",
+    "build:portable": "magic-pwa build electron --portable",
+    "dev:web": "bun run scripts/dev-web.ts",
+    "build:web": "magic-pwa build web",
+    "build:chrome": "magic-pwa build chrome",
+    "dev:android": "magic-pwa dev android",
+    "build:android": "magic-pwa build android",
+    "build:android:release": "magic-pwa build android --release",
+    "verify:android": "bun run --cwd apps/mobile verify",
+    "lint": "bun lint --no-script",
+    "lint:fix": "bun lint --no-script --fix",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --no-script --check",
+    "check": "bun check --no-script -b"
+  },
+  "devDependencies": {
+    "@involvex/magic-pwa": "^0.8.1",
+    "typescript": "~6.0.3"
+  },
+  "trustedDependencies": [
+    "electron",
+    "electron-winstaller"
+  ],
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

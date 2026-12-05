@@ -1,0 +1,12 @@
+{
+  "name": "whatsapp-pwa",
+  "appId": "com.involvex.whatsapp_pwa",
+  "version": "0.1.0",
+  "mode": "url",
+  "url": "http://localhost:5173",
+  "statusBarStyle": "light",
+  "enableHaptics": true,
+  "staticServer": false,
+  "themeColor": "#0f172a",
+  "backgroundColor": "#0f172a"
+}

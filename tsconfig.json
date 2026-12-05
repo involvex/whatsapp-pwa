@@ -1,0 +1,17 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/desktop/tsconfig.node.json"
+    },
+    {
+      "path": "./apps/web/tsconfig.json"
+    },
+    {
+      "path": "./apps/browser/tsconfig.json"
+    },
+    {
+      "path": "./packages/ui/tsconfig.json"
+    }
+  ]
+}

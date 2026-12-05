@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Magic-PWA mark: ink tile + M + spark -->
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path
+    d="M16 46 V22 L28 40 L36 22 V46"
+    stroke="#38bdf8"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- spark -->
+  <path
+    d="M48 14 L49.2 17.5 L52.8 18.8 L49.2 20.1 L48 23.6 L46.8 20.1 L43.2 18.8 L46.8 17.5 Z"
+    fill="#7dd3fc"
+  />
+  <circle cx="48" cy="18.8" r="1.6" fill="#e0f2fe"/>
+</svg>
