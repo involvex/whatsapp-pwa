@@ -4,10 +4,7 @@ import { networkInterfaces } from "node:os";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
-import {
-  WhatsAppSession,
-  type SessionEvent,
-} from "@whatsapp-pwa/session";
+import { WhatsAppSession, type SessionEvent } from "@whatsapp-pwa/session";
 import { isPortOpen } from "./port.ts";
 
 export type GatewayOptions = {
@@ -31,10 +28,7 @@ const DEFAULT_PORT = 8787;
 function cors(res: ServerResponse): void {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "Content-Type, Authorization, X-Gateway-Token",
-  );
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Gateway-Token");
 }
 
 function json(res: ServerResponse, status: number, body: unknown): void {
@@ -156,8 +150,14 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<GatewayHa
         return;
       }
 
-      if (req.method === "GET" && url.pathname.startsWith("/chats/") && url.pathname.endsWith("/messages")) {
-        const chatId = decodeURIComponent(url.pathname.slice("/chats/".length, -"/messages".length));
+      if (
+        req.method === "GET" &&
+        url.pathname.startsWith("/chats/") &&
+        url.pathname.endsWith("/messages")
+      ) {
+        const chatId = decodeURIComponent(
+          url.pathname.slice("/chats/".length, -"/messages".length),
+        );
         const limit = Number(url.searchParams.get("limit") ?? "80");
         json(res, 200, { chatId, messages: session.getMessages(chatId, limit) });
         return;

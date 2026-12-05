@@ -6,10 +6,10 @@ directories:
 files:
   - out/**/*
   - package.json
-  - '!**/.vscode/*'
-  - '!electron.vite.config.{js,ts,mjs,cjs}'
-  - '!{tsconfig.json,tsconfig.node.json}'
-  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml,bun.lock}'
+  - "!**/.vscode/*"
+  - "!electron.vite.config.{js,ts,mjs,cjs}"
+  - "!{tsconfig.json,tsconfig.node.json}"
+  - "!{.env,.env.*,.npmrc,pnpm-lock.yaml,bun.lock}"
 asarUnpack:
   - resources/**
 win:

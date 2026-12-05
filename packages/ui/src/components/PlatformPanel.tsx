@@ -36,9 +36,7 @@ export default function PlatformPanel() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                void window.magicDesktop?.openExternal("https://electron-vite.org")
-              }
+              onClick={() => void window.magicDesktop?.openExternal("https://electron-vite.org")}
             >
               Open electron-vite docs
             </button>
@@ -52,9 +50,7 @@ export default function PlatformPanel() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                postToExpo("OPEN_EXTERNAL", { url: "https://docs.expo.dev" })
-              }
+              onClick={() => postToExpo("OPEN_EXTERNAL", { url: "https://docs.expo.dev" })}
             >
               Open Expo docs
             </button>

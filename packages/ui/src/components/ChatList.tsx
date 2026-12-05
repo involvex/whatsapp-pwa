@@ -22,9 +22,7 @@ export default function ChatList({ chats, activeId, filter, onSelect, onFilter }
   const q = filter.trim().toLowerCase();
   const visible = q
     ? chats.filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.lastMessagePreview.toLowerCase().includes(q),
+        (c) => c.name.toLowerCase().includes(q) || c.lastMessagePreview.toLowerCase().includes(q),
       )
     : chats;
 

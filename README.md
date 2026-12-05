@@ -70,11 +70,11 @@ bun run doctor
 
 ## Targets
 
-| Target   | Notes |
-| -------- | ----- |
-| Web      | PWA via `vite-plugin-pwa` |
-| Electron | Window only; talks to local gateway |
-| Chrome   | Side panel; host permission for `:8787` |
+| Target   | Notes                                      |
+| -------- | ------------------------------------------ |
+| Web      | PWA via `vite-plugin-pwa`                  |
+| Electron | Window only; talks to local gateway        |
+| Chrome   | Side panel; host permission for `:8787`    |
 | Android  | WebView of the PWA (`url` mode by default) |
 
 Edit [`magic-pwa.config.ts`](magic-pwa.config.ts) to toggle targets and Android load mode.

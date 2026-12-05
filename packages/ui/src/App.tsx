@@ -59,9 +59,8 @@ export default function App() {
   useEffect(() => {
     if (isExpoAndroid()) signalExpoReady();
     void resolveGatewayUrl().then((url) => {
-      if (url !== gatewayUrl && !localStorage.getItem("whatsapp-pwa:gateway-url")) {
-        setGatewayUrl(url);
-      }
+      if (localStorage.getItem("whatsapp-pwa:gateway-url")) return;
+      setGatewayUrl((current) => (url !== current ? url : current));
     });
   }, []);
 
@@ -174,9 +173,7 @@ export default function App() {
       <div className="shell center">
         <div className="pairing-card">
           <h1>Gateway unreachable</h1>
-          <p className="lede">
-            Start the companion session on this machine, then reload.
-          </p>
+          <p className="lede">Start the companion session on this machine, then reload.</p>
           <pre className="code">bun run gateway</pre>
           <p className="muted small">Tried {gatewayUrl}</p>
           <div className="row">
@@ -222,7 +219,11 @@ export default function App() {
         <header className="topbar">
           <strong>WhatsApp PWA</strong>
           <div className="row">
-            <button type="button" className="ghost" onClick={() => setMode(theme === "dark" ? "light" : "dark")}>
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => setMode(theme === "dark" ? "light" : "dark")}
+            >
               {theme === "dark" ? "Light" : "Dark"}
             </button>
             <button type="button" className="ghost" onClick={() => setView("settings")}>
@@ -252,10 +253,20 @@ export default function App() {
         <header className="topbar">
           <strong>Chats</strong>
           <div className="row">
-            <button type="button" className="ghost" onClick={() => setView("contacts")} title="Contacts">
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => setView("contacts")}
+              title="Contacts"
+            >
               👤
             </button>
-            <button type="button" className="ghost" onClick={() => setView("settings")} title="Settings">
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => setView("settings")}
+              title="Settings"
+            >
               ⚙
             </button>
           </div>

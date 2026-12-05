@@ -16,7 +16,13 @@ export default function PairingScreen({ session, gatewayUrl }: Props) {
           Open WhatsApp on your phone → Linked devices → Link a device, then scan this code.
         </p>
         {session?.qrDataUrl ? (
-          <img className="qr" src={session.qrDataUrl} alt="WhatsApp QR code" width={280} height={280} />
+          <img
+            className="qr"
+            src={session.qrDataUrl}
+            alt="WhatsApp QR code"
+            width={280}
+            height={280}
+          />
         ) : (
           <div className="qr-placeholder">
             {status === "connecting" || status === "close"

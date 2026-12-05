@@ -31,9 +31,7 @@ function createWindow(): void {
   });
 
   mainWindow.webContents.on("will-navigate", (event, url) => {
-    const allowed = is.dev
-      ? url.startsWith("http://localhost")
-      : url.startsWith("file://");
+    const allowed = is.dev ? url.startsWith("http://localhost") : url.startsWith("file://");
     if (!allowed) {
       event.preventDefault();
       void shell.openExternal(url);

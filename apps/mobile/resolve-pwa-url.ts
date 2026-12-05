@@ -29,7 +29,11 @@ export function resolvePwaUrl(
   if (detectedHostUrl) {
     try {
       const detected = new URL(detectedHostUrl);
-      if (detected.hostname && detected.hostname !== "localhost" && detected.hostname !== "127.0.0.1") {
+      if (
+        detected.hostname &&
+        detected.hostname !== "localhost" &&
+        detected.hostname !== "127.0.0.1"
+      ) {
         url.hostname = detected.hostname;
         if (detected.port) url.port = detected.port;
         return url.toString();
@@ -62,7 +66,10 @@ export function resolvePwaUrl(
   return configured;
 }
 
-export function urlModeHelp(configured: string | null | undefined, resolved: string | null): string {
+export function urlModeHelp(
+  configured: string | null | undefined,
+  resolved: string | null,
+): string {
   const cfg = configured ?? "(no url)";
   const lines = [
     `Configured: ${cfg}`,

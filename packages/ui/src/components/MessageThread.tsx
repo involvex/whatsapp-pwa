@@ -85,9 +85,7 @@ export default function MessageThread({
       <div className="thread-messages" role="log" aria-live="polite">
         {messages.map((msg) => (
           <div key={msg.id} className={msg.fromMe ? "bubble me" : "bubble them"}>
-            {!msg.fromMe && msg.pushName ? (
-              <div className="bubble-name">{msg.pushName}</div>
-            ) : null}
+            {!msg.fromMe && msg.pushName ? <div className="bubble-name">{msg.pushName}</div> : null}
             {msg.type === "image" && msg.hasMedia ? (
               <img
                 className="bubble-image"

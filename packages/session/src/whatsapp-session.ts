@@ -254,7 +254,10 @@ export class WhatsAppSession {
     this.emitChats();
   }
 
-  async downloadMedia(chatId: string, messageId: string): Promise<{ buffer: Buffer; mime: string } | null> {
+  async downloadMedia(
+    chatId: string,
+    messageId: string,
+  ): Promise<{ buffer: Buffer; mime: string } | null> {
     const msg = this.store.getRawMessage(chatId, messageId);
     if (!msg || !this.sock) return null;
     const mime =

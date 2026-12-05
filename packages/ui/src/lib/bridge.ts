@@ -11,10 +11,7 @@ export function postToExpo(type: ExpoBridgeMessage["type"], payload?: unknown): 
   window.ReactNativeWebView!.postMessage(JSON.stringify({ type, payload }));
 }
 
-export function onExpoEvent(
-  eventName: string,
-  handler: (data: unknown) => void,
-): () => void {
+export function onExpoEvent(eventName: string, handler: (data: unknown) => void): () => void {
   const listener = (e: Event) => {
     const custom = e as CustomEvent<{ event?: string; data?: unknown }>;
     if (custom.detail?.event === eventName) {

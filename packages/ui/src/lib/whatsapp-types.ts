@@ -1,10 +1,4 @@
-export type SessionStatus =
-  | "idle"
-  | "connecting"
-  | "qr"
-  | "open"
-  | "close"
-  | "logged_out";
+export type SessionStatus = "idle" | "connecting" | "qr" | "open" | "close" | "logged_out";
 
 export type ChatSummary = {
   id: string;

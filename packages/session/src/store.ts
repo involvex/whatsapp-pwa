@@ -44,7 +44,9 @@ function toMessageView(msg: WAMessage): MessageView | null {
   const id = msg.key.id;
   if (!chatId || !id) return null;
   const type = messageType(msg);
-  const hasMedia = Boolean(msg.message?.imageMessage || msg.message?.videoMessage || msg.message?.documentMessage);
+  const hasMedia = Boolean(
+    msg.message?.imageMessage || msg.message?.videoMessage || msg.message?.documentMessage,
+  );
   const mediaMime =
     msg.message?.imageMessage?.mimetype ??
     msg.message?.videoMessage?.mimetype ??
@@ -54,7 +56,8 @@ function toMessageView(msg: WAMessage): MessageView | null {
     id,
     chatId,
     fromMe: Boolean(msg.key.fromMe),
-    timestamp: Number(msg.messageTimestamp ?? 0) * (Number(msg.messageTimestamp ?? 0) > 1e12 ? 1 : 1000),
+    timestamp:
+      Number(msg.messageTimestamp ?? 0) * (Number(msg.messageTimestamp ?? 0) > 1e12 ? 1 : 1000),
     type,
     text: extractText(msg),
     hasMedia,
@@ -226,13 +229,10 @@ export class FileStore {
       const last = msgs[msgs.length - 1];
       const contact = this.contacts.get(chat.id);
       const name =
-        chat.name ||
-        contact?.name ||
-        contact?.notify ||
-        chat.id.split("@")[0] ||
-        chat.id;
+        chat.name || contact?.name || contact?.notify || chat.id.split("@")[0] || chat.id;
       const lastTs = last
-        ? Number(last.messageTimestamp ?? 0) * (Number(last.messageTimestamp ?? 0) > 1e12 ? 1 : 1000)
+        ? Number(last.messageTimestamp ?? 0) *
+          (Number(last.messageTimestamp ?? 0) > 1e12 ? 1 : 1000)
         : chat.conversationTimestamp
           ? Number(chat.conversationTimestamp) * 1000
           : null;
@@ -254,7 +254,8 @@ export class FileStore {
     const q = query.trim().toLowerCase();
     const out: ContactSummary[] = [];
     for (const contact of this.contacts.values()) {
-      if (!contact.id || contact.id.endsWith("@g.us") || contact.id === "status@broadcast") continue;
+      if (!contact.id || contact.id.endsWith("@g.us") || contact.id === "status@broadcast")
+        continue;
       const name = contact.name || contact.notify || contact.id.split("@")[0] || contact.id;
       if (q && !name.toLowerCase().includes(q) && !contact.id.toLowerCase().includes(q)) continue;
       out.push({ id: contact.id, name, notify: contact.notify });

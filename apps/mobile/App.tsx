@@ -116,9 +116,7 @@ export default function App() {
     return () => sub.remove();
   }, [canGoBack, hasError, sendToPwa]);
 
-  const handleHaptic = async (
-    style: "light" | "medium" | "heavy" | "success" = "light",
-  ) => {
+  const handleHaptic = async (style: "light" | "medium" | "heavy" | "success" = "light") => {
     if (!magicConfig.enableHaptics) return;
     try {
       if (style === "success") {
@@ -191,9 +189,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView
-        style={[styles.container, { backgroundColor: magicConfig.backgroundColor }]}
-      >
+      <SafeAreaView style={[styles.container, { backgroundColor: magicConfig.backgroundColor }]}>
         <StatusBar style={magicConfig.statusBarStyle as "auto" | "light" | "dark"} />
 
         {booting ? (
@@ -246,9 +242,7 @@ export default function App() {
             }}
             startInLoadingState
             renderLoading={() => (
-              <View
-                style={[styles.loading, { backgroundColor: magicConfig.backgroundColor }]}
-              >
+              <View style={[styles.loading, { backgroundColor: magicConfig.backgroundColor }]}>
                 <ActivityIndicator size="large" />
               </View>
             )}
